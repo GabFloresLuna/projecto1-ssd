@@ -1,0 +1,34 @@
+
+1. Información necesaria con la que trabaja (Insumos)
+
+Para levantar requerimientos claros y sin ambigüedades, el analista necesita:
+• Objetivos y Dolor del Negocio (Business Case): Qué problema se busca resolver, cuál es el valor esperado (ahorro de tiempo, reducción de errores, ingresos) y quiénes son los patrocinadores.
+• Proceso Actual (As-Is): Cómo se hace el trabajo hoy paso a paso, qué herramientas se usan, quiénes intervienen, dónde están los cuellos de botella y qué excepciones ocurren en la operación diaria.
+• Reglas de Negocio y Políticas: Cálculos exactos, validaciones obligatorias, permisos por tipo de usuario, normativas legales o auditorías que el proceso debe respetar sí o sí.
+• Mapa de Actores (Stakeholders) y Usuarios: Quién opera el sistema, quién recibe los resultados y quién tiene autoridad para aprobar cambios en el proceso.
+
+2. Límites del Analista de Negocio
+
+El analista garantiza que se construya el producto correcto, pero su rol termina donde empiezan las decisiones técnicas, de gestión o de ejecución:
+• No define la arquitectura ni elige tecnologías: No decide si se usará una base de datos SQL o NoSQL, ni qué lenguaje o servidor implementar (eso corresponde al Arquitecto de Soluciones y al Tech Lead).
+• No es el dueño final del presupuesto ni del cronograma: Puede estimar el esfuerzo funcional de levantar requerimientos, pero no administra los tiempos de desarrollo ni asigna recursos (rol del Project Manager).
+• No toma decisiones ejecutivas de negocio por su cuenta: Documenta y propone mejoras al proceso (To-Be), pero quien aprueba el alcance final y la prioridad comercial es el Product Owner o el área usuaria.
+• No reemplaza al equipo de QA: Define los criterios de aceptación de cada regla de negocio, pero no diseña ni ejecuta el plan completo de pruebas técnicas (carga, estrés, seguridad).
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Su comunicación debe transformar deseos vagos o quejas de los usuarios en especificaciones verificables y estructuradas:
+• Indagando la causa raíz (El "Para qué"): Si un usuario pide una pantalla o un botón específico, pregunta qué tarea intenta completar.
+	• Ejemplo: "Entiendo que necesitas exportar este reporte a Excel cada mañana. ¿Qué datos cruzas después en ese archivo? Quizás podemos automatizar directamente esa validación en el sistema."
+• Exponiendo casos borde y excepciones: Ante una regla general, pregunta qué ocurre cuando algo sale mal o falta información.
+	• Ejemplo: "Si el cliente no tiene saldo suficiente al momento del cobro automático, ¿el sistema debe reintentar al día siguiente, cancelar la orden o notificar a cobranzas?"
+• Evaluando impacto en el alcance (Scope): Cuando surge un pedido nuevo a mitad del proyecto, lo documenta y lo lleva a revisión de impacto antes de prometer su entrega.
+• Hablando con precisión y trazabilidad: Usa ejemplos concretos, tablas de decisión y criterios de aceptación claros (Dado / Cuando / Entonces) para que tanto el usuario como el desarrollador entiendan exactamente lo mismo.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas indican que el analista está generando ambigüedad, invadiendo otros roles o comprometiendo al equipo sin respaldo:
+• No debe aceptar requerimientos ambiguos o subjetivos: Aceptar frases como "Que el sistema sea rápido", "Que sea intuitivo" o "Lo de siempre" sin traducirlas a métricas o reglas concretas.
+• No debe prescribir soluciones técnicas al equipo de desarrollo: Decirle al arquitecto o programador "Hazlo con un trigger en la base de datos" en lugar de explicar la necesidad funcional ("El inventario debe descontarse inmediatamente al confirmar el pago").
+• No debe prometer fechas ni comprometer al equipo técnico: Responder "Sí, eso es súper fácil, los desarrolladores lo sacan en dos días" sin haberlo validado con el Tech Lead o el Project Manager.
+• No debe asumir reglas por sentido común: Rellenar vacíos de información basándose en lo que él cree que el negocio hace, en lugar de confirmar explícitamente con los usuarios clave.

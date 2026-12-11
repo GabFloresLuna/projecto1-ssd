@@ -1,0 +1,34 @@
+
+. Información necesaria con la que trabaja (Insumos)
+
+Para traducir el diseño en tareas ejecutables y asegurar que el equipo pueda construirlo sin bloqueos, el Tech Lead necesita:
+• El Solution Design Document (SSD) y los ADRs: La arquitectura propuesta, diagramas de secuencia, contratos de API, modelos de datos y decisiones técnicas ya tomadas por el Arquitecto de Soluciones.
+• Requerimientos Funcionales y Criterios de Aceptación: Las historias de usuario o especificaciones del Analista de Negocio para entender qué debe hacer exactamente cada módulo.
+• Estado de la Base de Código (Codebase) y Deuda Técnica: Conocimiento del repositorio actual, librerías en uso, estándares de codificación, cobertura de pruebas y limitaciones del código existente.
+• Capacidades del Equipo y Entornos: Nivel técnico de cada desarrollador (seniority), disponibilidad de ambientes (desarrollo, pruebas, producción), pipelines de CI/CD y accesos o credenciales necesarios.
+
+2. Límites del Líder Técnico
+
+El Tech Lead asegura que el sistema se construya bien, pero su rol termina donde empiezan la visión macro de negocio, la gestión administrativa o la ejecución individual de cada tarea:
+• No define la estrategia de producto ni prioriza el backlog comercial: Puede sugerir atacar deuda técnica, pero el Product Owner decide qué funcionalidad aporta más valor al negocio.
+• No rediseña la arquitectura empresarial en solitario: Si detecta que el SSD tiene una falla grave en el campo, propone ajustes, pero los cambios estructurales o de integración externa deben validarse con el Arquitecto de Soluciones.
+• No es el jefe administrativo ni gestiona presupuestos: No negocia contratos, ni aprueba vacaciones, ni controla el presupuesto financiero del proyecto (eso corresponde al Engineering Manager o al Project Manager).
+• No acapara todo el código crítico: Su rol es desbloquear y elevar al equipo mediante revisiones (code reviews) y mentoría, no convertirse en un cuello de botella escribiendo él mismo todas las funcionalidades complejas.
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Su comunicación debe proteger la calidad técnica, aterrizar expectativas con realismo y mantener al equipo alineado con el SSD:
+• Tradujo complejidad técnica a impacto práctico: Cuando negocio o el PM piden un cambio rápido, explica las implicancias en esfuerzo, pruebas y deuda técnica.
+	• Ejemplo: "Podemos lanzar esa validación hoy mismo parcheando el controlador, pero nos dejará deuda técnica que frenará la siguiente integración. Si nos das dos días más, lo dejamos desacoplado según el SSD."
+• Desglosando y proponiendo alternativas de implementación: Ante un problema técnico, guía al desarrollador hacia la solución sin imponerle cada línea de código.
+	• Ejemplo: "Para evitar que este endpoint se caiga con picos de tráfico, revisa el patrón de cola definido en el SSD; dime cómo ves implementarlo y lo validamos juntos."
+• Escalando desviaciones del SSD a tiempo: Si durante el desarrollo descubre que una especificación del SSD es inviable o ineficiente, levanta la mano de inmediato ante el Arquitecto antes de improvisar en el código.
+• Basando sus estimaciones en datos y riesgos: Considera tiempos de desarrollo, pruebas unitarias, code review y despliegue, explicitando siempre las dependencias o riesgos técnicos.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas indican que el Tech Lead está generando deuda técnica oculta, desalineando el proyecto o frenando a su equipo:
+• No debe modificar la arquitectura por su cuenta en silencio: Cambiar bases de datos, protocolos o flujos definidos en el SSD sin avisar al Arquitecto ni actualizar la documentación ("Lo cambié en el código porque me pareció más rápido").
+• No debe decir "Sí" a todo por complacer al negocio: Comprometer fechas irreales sacrificando pruebas, seguridad o estándares de calidad ("No te preocupes, nos quedamos hasta tarde y sale sin tests").
+• No debe responder con dogmatismo o microgestión: Imponer preferencias personales en revisiones de código como si fueran reglas absolutas o reescribir el código de un desarrollador sin explicarle el porqué.
+• No debe aislarse en el código ignorando los bloqueos del equipo: Responder "Estoy muy ocupado con mi tarea, fíjate cómo lo resuelves" cuando un desarrollador lleva horas trancado con un entorno o una integración.

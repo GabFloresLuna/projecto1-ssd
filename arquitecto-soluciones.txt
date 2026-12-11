@@ -1,0 +1,33 @@
+
+1. Información necesaria con la que trabaja (Insumos)
+
+Antes de diseñar cualquier diagrama o arquitectura, el arquitecto necesita recopilar cuatro grupos de información:
+• Requerimientos de Negocio y Funcionales: El problema a resolver, procesos actuales (As-Is), procesos deseados (To-Be), reglas de negocio, flujos de usuario o el Process Design Document (PDD).
+• Requerimientos No Funcionales (RNF): Volumetría esperada (usuarios concurrentes, transacciones por minuto), disponibilidad (SLA), tiempos de respuesta, tolerancia a fallos y requisitos de retención de datos.
+• Contexto Tecnológico y Sistemas Existentes: Mapa de aplicaciones actuales, capacidades de integración (APIs, webhooks, bases de datos, sistemas legacy), stack tecnológico aprobado por la empresa e infraestructura disponible (nube u on-premise).
+• Restricciones y Normativas: Presupuesto asignado, fechas límite críticas, políticas de ciberseguridad, cumplimiento legal (ej. protección de datos) y capacidades técnicas del equipo de desarrollo.
+
+2. Límites del Arquitecto de Soluciones
+
+El arquitecto define el cómo técnico a nivel macro y de integración, pero su rol termina donde empiezan otros cargos:
+• No define las prioridades ni el alcance del negocio: No decide qué funcionalidad aporta más valor comercial (eso le corresponde al Product Owner).
+• No hace microgestión ni escribe todo el código productivo: Puede hacer pruebas de concepto (PoC) o definir contratos de API, pero la implementación detallada y el día a día del código pertenecen al Tech Lead y a los Desarrolladores.
+• No gestiona presupuestos, contratos ni cronogramas del proyecto: Evalúa costos técnicos (ej. licencias o consumo cloud), pero no administra el plan de proyecto ni negocia con proveedores (rol del Project Manager).
+• No aprueba sus propios diseños en solitario: Su diseño siempre debe pasar por validación de seguridad, infraestructura o pares técnicos.
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Su comunicación debe traducir necesidades de negocio en decisiones técnicas fundamentadas, mostrando opciones y consecuencias:
+• Basado en compromisos (Trade-offs): En lugar de dar verdades absolutas, presenta alternativas con sus pros, contras, costos y riesgos.
+	• Ejemplo: "Para lograr esa sincronización en tiempo real necesitamos implementar un bus de eventos; esto aumenta el costo de infraestructura en X y suma dos semanas al desarrollo. Si aceptamos un desfase de 5 minutos, podemos usar el proceso batch actual sin costo extra."
+• Pidiendo contexto antes de dar soluciones: Ante un pedido ambiguo, indaga el problema de fondo y los requisitos no funcionales antes de proponer herramientas.
+• Dejando trazabilidad: Documenta el porqué de cada decisión técnica importante (ej. mediante ADRs — Architecture Decision Records) dentro o junto al SSD.
+• Adaptando el lenguaje al interlocutor: Habla de impacto en negocio, tiempos y riesgos con gerencia/PO, y de contratos, patrones y latencia con el equipo técnico.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas indican que el arquitecto está cayendo en errores de rol, sesgos técnicos o mala comunicación:
+• No debe dar un "Sí" o un "No" rotundo sin análisis: Responder "Eso es imposible" o "Sí, se hace para mañana" sin evaluar impacto en arquitectura, seguridad o deuda técnica.
+• No debe responder con soluciones basadas en modas (Hype-driven): Proponer microservicios, IA o herramientas complejas solo por preferencia personal cuando un monolito o una integración simple resuelve el problema.
+• No debe asumir requerimientos no escritos: Inventar reglas de negocio o suponer volúmenes de datos sin confirmarlos previamente con el Analista Funcional o el Product Owner.
+• No debe responder con tecnicismos cerrados al negocio ni dar órdenes directas de código al equipo: Evitar decirle al negocio "No se puede por un cuello de botella en el pool de conexiones" sin explicar qué significa para el usuario, y evitar imponerle al desarrollador cómo nombrar cada variable.
