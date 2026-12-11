@@ -1,0 +1,20 @@
+
+1. El Problema y el Objetivo de Negocio (El "Para qué")
+
+• Qué incluye: El dolor real que se busca resolver, el valor esperado y las métricas de éxito del proyecto.
+• Por qué es común a todos: Evita que el proyecto se vuelva una lista mecánica de tareas. Permite que el PM priorice, el Analista y el Arquitecto diseñen la solución correcta, el Tech Lead y el Desarrollador tomen mejores microdecisiones al codificar, y QA valide el impacto real.
+
+2. El Alcance Funcional y las Reglas de Negocio (El "Qué")
+
+• Qué incluye: Las historias de usuario, el flujo deseado (To-Be), las validaciones obligatorias y los criterios de aceptación explícitos (qué entra y qué queda fuera del proyecto).
+• Por qué es común a todos: Es el contrato funcional que alinea expectativas. Sin criterios de aceptación claros, el Arquitecto diseña de más o de menos, el Desarrollador inventa reglas y QA no tiene contra qué comparar.
+
+3. El Solution Design Document (SSD) y los Acuerdos Técnicos (El "Cómo")
+
+• Qué incluye: El diseño de solución aprobado, diagramas de flujo, contratos de integración (APIs, datos), manejo de errores y requerimientos no funcionales (rendimiento, seguridad).
+• Por qué es común a todos: Es la única fuente de verdad técnica (Single Source of Truth). Mientras unos lo redactan y auditan (Analista, Arquitecto, Comité, PM), los otros lo usan como plano exacto de construcción y verificación (Tech Lead, Desarrollador, QA).
+
+4. Las Restricciones, Riesgos y Definición de Terminado (Los Límites)
+
+• Qué incluye: Plazos críticos, normativas de seguridad/cumplimiento, dependencias externas, deuda técnica asumida y la Definition of Done (DoD) (qué requisitos debe cumplir una entrega para considerarse lista).
+• Por qué es común a todos: Marca las fronteras del juego para que ningún rol comprometa fechas irreales, salte estándares de seguridad o entregue trabajo incompleto.

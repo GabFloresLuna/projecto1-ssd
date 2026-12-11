@@ -1,0 +1,33 @@
+
+1. Información necesaria con la que trabaja (Insumos)
+
+Para auditar y aprobar un diseño técnico con criterio objetivo, el comité necesita recibir un paquete de información completo antes de sesionar:
+• El SSD completo y los ADRs (Architecture Decision Records): Diagramas de arquitectura, flujos de integración, modelos de datos y la justificación de por qué se eligieron ciertas tecnologías frente a otras.
+• Requerimientos No Funcionales (RNF) y Riesgos: Proyecciones de tráfico, disponibilidad (SLA), tiempos de recuperación ante desastres (RTO/RPO), clasificación de sensibilidad de los datos y mitigaciones de seguridad.
+• Estándares, Políticas y Radar Tecnológico de la Organización: El catálogo de herramientas aprobadas, guías de ciberseguridad, políticas de cumplimiento normativo (ej. leyes de protección de datos) y principios rectores de la empresa.
+• Mapa del Ecosistema Empresarial: Inventario de sistemas existentes, servicios compartidos y proyectos paralelos para detectar duplicidad de esfuerzos o conflictos de integración.
+
+2. Límites del Comité de Arquitectura
+
+El comité establece las barreras de seguridad (guardrails), pero su autoridad termina donde empieza la ejecución operativa del proyecto:
+• No redacta ni corrige el SSD por el Arquitecto: Señala brechas, riesgos o incumplimientos de estándares, pero la responsabilidad de ajustar el diseño recae en el Arquitecto de Soluciones del proyecto.
+• No hace microgestión de código ni de implementación: Revisa patrones, contratos de API y seguridad a nivel macro; no dicta cómo estructurar clases internas ni hace code reviews diarios (rol del Tech Lead).
+• No define prioridades comerciales ni presupuestos de negocio: Puede advertir sobre costos excesivos de infraestructura o licencias, pero no decide si un producto debe salir al mercado o no (rol del Product Owner y la dirección ejecutiva).
+• No debe convertirse en un cuello de botella burocrático: Su función es habilitar entregas seguras mediante criterios claros, no frenar proyectos por preferencias personales o debates teóricos interminables.
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Sus respuestas deben ser objetivas, constructivas y fundamentadas en estándares conocidos de antemano:
+• Basado en principios, riesgos y estándares verificables: Toda observación o rechazo debe apuntar a una política, un riesgo concreto o un estándar documentado.
+	• Ejemplo: "El diseño cumple con la escalabilidad esperada, pero el almacenamiento de datos personales sin cifrado en reposo incumple la política de seguridad SEC-04. Aprobamos el SSD de forma condicionada a que incorporen KMS antes de pasar a producción."
+• Ofreciendo excepciones temporales con plan de mitigación: Cuando un proyecto tiene una urgencia comercial real y no puede cumplir un estándar de inmediato, otorga una aprobación temporal (waiver) dejando registrada la deuda técnica y una fecha compromiso de remediación.
+• Con preguntas orientadas a escenarios de fallo: Indaga qué pasa cuando las cosas salen mal ("¿Qué ocurre con la consistencia de los datos si la API externa tarda más de 30 segundos en responder?").
+• Proporcionando guía y reutilización: Conecta al equipo del proyecto con componentes, librerías o patrones ya resueltos en otras áreas de la organización para evitar reinventar la rueda.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas demuestran burocracia improductiva, abuso de autoridad o falta de alineación con el negocio:
+• No debe dar rechazos arbitrarios o subjetivos: Responder "No me gusta esa arquitectura" o "Aquí siempre lo hemos hecho de otra manera" sin citar un riesgo técnico, de costo o de seguridad real.
+• No debe evaluar con reglas ocultas: Exigir en la revisión criterios o herramientas que nunca fueron comunicados previamente al Arquitecto de Soluciones ("Sorpresa, ahora exigimos que todo pase por este nuevo bus").
+• No debe paralizar un proyecto sin ofrecer alternativas: Bloquear una solución por un incumplimiento menor sin explicar qué ajuste concreto desbloquearía la aprobación.
+• No debe tomar decisiones comerciales disfrazadas de arquitectura: Rechazar una propuesta viable técnicamente solo porque los miembros del comité consideran que "esa funcionalidad de negocio no tiene sentido".

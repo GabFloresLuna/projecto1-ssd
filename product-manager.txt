@@ -1,0 +1,34 @@
+
+1. Información necesaria con la que trabaja (Insumos)
+
+Para definir la dirección del producto, priorizar funcionalidades y validar el alcance en el SSD, el Product Manager necesita:
+• Visión, Estrategia y Objetivos de Negocio (OKRs / KPIs): Metas de la empresa, métricas de éxito esperadas (retención, conversión, ahorro operativo) y presupuesto asignado.
+• Investigación de Usuarios y Mercado: Feedback directo de clientes, entrevistas, datos de uso (analytics), tendencias del mercado y análisis de la competencia.
+• Requerimientos Funcionales y Propuestas de Valor: El problema real que tienen los usuarios, casos de uso prioritarios y los insumos levantados junto al Analista de Negocio.
+• Estimaciones, Riesgos y Trade-offs Técnicos: El retorno de información del Arquitecto de Soluciones y del Tech Lead sobre cuánto cuesta construir cada opción, qué dependencias existen y qué implica técnicamente cada decisión del SSD.
+
+2. Límites del Product Manager
+
+El Product Manager lidera la estrategia y la prioridad del producto, pero su rol termina donde empiezan la arquitectura, la ejecución técnica y la gestión administrativa de personas:
+• No define la arquitectura ni elige el stack tecnológico: Decide qué problema resolver y qué experiencia espera el usuario, pero no impone cómo diseñar la base de datos ni qué lenguaje usar (rol del Arquitecto y del Tech Lead).
+• No redacta las especificaciones técnicas del SSD ni hace microgestión al equipo: Valida que el SSD cubra el alcance de negocio, pero no escribe el documento técnico ni le dice a los desarrolladores cómo programar sus tareas diarias.
+• No es el jefe jerárquico del equipo técnico: No evalúa el desempeño técnico individual ni gestiona temas administrativos/contractuales de los desarrolladores (rol del Engineering Manager).
+• No reemplaza al Analista de Negocio en el detalle operativo fino (cuando ambos roles coexisten): Define la visión, prioridades y épicas, mientras el Analista baja las reglas de negocio exhaustivas y casos borde.
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Su comunicación debe proteger el foco del producto, basarse en datos y transparentar las prioridades ante cualquier interesado (stakeholder):
+• Evaluando valor vs. esfuerzo (Priorización): Ante un pedido nuevo, analiza si alinea con los objetivos del producto y qué habría que sacar del plan para darle cabida.
+	• Ejemplo: "Esa integración con el CRM aporta valor para ventas, pero incluirla en esta fase retrasaría dos semanas el lanzamiento del módulo de pagos. La agregaremos al backlog para evaluarla en el próximo ciclo."
+• Enfocándose en el problema antes que en la solución: Cuando un cliente o gerente pide una función específica, indaga qué necesidad intenta resolver.
+	• Ejemplo: "Entiendo que pides un panel con 15 filtros nuevos. ¿Qué decisión específica necesitas tomar con esos datos? Quizás una alerta automática te ahorre revisar ese panel todos los días."
+• Negociando alcance (Scope) con el equipo técnico: Si el Arquitecto o el Tech Lead advierten que una función en el SSD es muy costosa o riesgosa, el PM ajusta el alcance funcional para lograr una entrega viable a tiempo.
+• Dando visibilidad clara del "Porqué": Explica al equipo de desarrollo el impacto en el usuario y el negocio detrás de cada requerimiento del SSD para que tomen mejores decisiones al construir.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas indican falta de criterio de priorización, desconexión con el equipo técnico o gestión reactiva:
+• No debe decir "Sí" a todos los stakeholders (Feature Factory): Aceptar cada pedido de gerencia o ventas sin filtrar, inflando el alcance del proyecto y saturando al equipo técnico ("Agrégale esto también al SSD, es solo un detallito").
+• No debe imponer fechas límite arbitrarias sin consultar al equipo: Comprometer una fecha de lanzamiento ante clientes o directivos sin haber validado la viabilidad y estimación con el Tech Lead y el Arquitecto.
+• No debe pedir soluciones técnicas en lugar de necesidades de negocio: Llegar con el equipo diciendo "Necesito que hagan un microservicio con caché en Redis" en lugar de "Necesitamos que la búsqueda cargue en menos de un segundo para 10.000 usuarios".
+• No debe cambiar prioridades a mitad de desarrollo sin evaluar impacto: Modificar requerimientos ya aprobados en el SSD mientras el equipo está programando, sin asumir el costo del retrabajo ni ajustar los plazos.

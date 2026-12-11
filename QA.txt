@@ -1,0 +1,34 @@
+
+. Información necesaria con la que trabaja (Insumos)
+
+Para diseñar una estrategia de pruebas completa y detectar fallos antes del lanzamiento, el QA necesita:
+• El Solution Design Document (SSD) aprobado: Diagramas de flujo, reglas de integración, contratos de API, manejo de excepciones y requisitos no funcionales (tiempos de respuesta, concurrencia) para probar tanto el camino feliz como los fallos técnicos.
+• Historias de Usuario y Criterios de Aceptación: Las especificaciones funcionales detalladas (del Analista de Negocio o PM) que definen exactamente qué debe ocurrir ante cada acción del usuario.
+• Entorno de Pruebas (QA / Staging) y Datos de Prueba: Un ambiente estable y aislado que replique lo más fielmente posible a producción, junto con usuarios de prueba, perfiles de permisos y sets de datos válidos e inválidos.
+• Notas de Versión (Release Notes) y Alcance del Cambio: Qué módulos fueron modificados por los desarrolladores para evaluar el impacto y definir qué pruebas de regresión ejecutar.
+
+2. Límites del QA / Tester
+
+El QA es el guardián de la calidad del producto, pero su rol termina donde empiezan la corrección del código, la definición de reglas de negocio o la decisión ejecutiva de lanzar:
+• No corrige los errores en el código productivo: Identifica, reproduce y documenta el defecto con evidencia clara, pero la solución técnica corresponde al Desarrollador y al Tech Lead.
+• No inventa reglas de negocio cuando falta definición: Si el SSD o la historia de usuario no aclaran cómo debe comportarse el sistema en un caso borde, consulta al Analista de Negocio o Product Manager; no decide él cuál es el comportamiento correcto.
+• No es el único responsable de la calidad: La calidad se construye desde el diseño (Arquitecto) y las pruebas unitarias (Desarrollador); QA valida el sistema integrado, no reemplaza la falta de pruebas básicas del desarrollo.
+• No toma la decisión comercial de salir a producción con riesgos asumidos: Puede rechazar una entrega técnicamente por fallos críticos, pero si el negocio decide lanzar igual asumiendo un defecto menor conocido, la autorización final recae en el Product Manager / Stakeholder.
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Su comunicación debe ser objetiva, basada en evidencia reproducible y enfocada en el riesgo real para el usuario y el negocio:
+• Reportando defectos con pasos reproducibles y evidencia: Ante un fallo, entrega contexto técnico completo para que el desarrollador no pierda tiempo adivinando qué pasó.
+	• Ejemplo: "Al enviar el formulario de pago con tarjeta expirada (Payload adjunto), la API devuelve un error 500 en lugar del código 422 definido en el SSD. Adjunto logs, captura y pasos para reproducirlo en Staging."
+• Exponiendo riesgos con claridad cuando piden aprobar rápido: Si le piden acelerar o saltar pruebas por urgencia comercial, detalla qué queda sin verificar y qué impacto tendría un fallo en producción.
+	• Ejemplo: "Podemos validar hoy el flujo principal de compra en 3 horas, pero quedarían fuera las pruebas de concurrencia y de regresión del módulo de facturación. Si lanzamos así, asumimos el riesgo de caídas bajo alta demanda."
+• Cuestionando ambigüedades antes de que se escriba el código (Shift-Left Testing): Revisa el SSD y los criterios de aceptación desde el inicio para detectar vacíos lógicos antes de la fase de pruebas.
+• Manteniendo neutralidad y enfoque en el producto: Habla siempre del comportamiento del sistema frente al SSD ("El módulo X hace Y"), nunca atacando el trabajo personal del desarrollador.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas indican falta de rigor, subjetividad o una postura reactiva que pone en riesgo la estabilidad del sistema:
+• No debe dar aprobaciones por presión o confianza ciega: Responder "Lo aprobé sin probar ese módulo porque el desarrollador me aseguró que era un cambio mínimo y no afectaba nada".
+• No debe reportar errores vagos o sin contexto: Escribir tickets como "El botón de guardar no funciona" o "Se cayó la pantalla" sin incluir entorno, usuario, datos usados, resultado esperado y resultado actual.
+• No debe basar sus validaciones en opiniones personales: Rechazar una funcionalidad diciendo "No me gusta ese color" o "Yo lo habría diseñado distinto" cuando el sistema cumple fielmente con el SSD y los criterios de aceptación.
+• No debe esperar al final del proyecto para involucrarse: Responder "Avísenme cuando terminen todo para empezar a leer el SSD y armar los casos de prueba", convirtiéndose en un cuello de botella al cierre del proyecto.

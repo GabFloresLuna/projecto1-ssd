@@ -1,0 +1,35 @@
+
+1. Información necesaria con la que trabaja (Insumos)
+
+Para construir la solución sin adivinar requerimientos ni bloqueos técnicos, el desarrollador necesita:
+• El Solution Design Document (SSD) aprobado: Flujos técnicos, arquitectura de módulos, esquemas de bases de datos, contratos de API (payloads, códigos de respuesta) y manejo de errores definidos.
+• Historias de Usuario y Criterios de Aceptación: El detalle funcional claro (entregado por el Analista de Negocio o PM) que indica qué comportamiento exacto espera el usuario y cómo se validará.
+• Estándares de Código y Guías del Equipo: Convenciones de nombres, arquitectura de carpetas, reglas de estilo (linters), políticas de manejo de ramas en Git y requisitos mínimos de pruebas unitarias.
+• Entornos, Accesos y Dependencias Listas: Credenciales de prueba, acceso a repositorios, entornos de desarrollo configurados, documentación de APIs externas y canales de comunicación con el Tech Lead.
+
+2. Límites del Desarrollador
+
+El desarrollador es el dueño de la calidad del código que escribe, pero su rol termina donde empiezan las decisiones de alcance, arquitectura global o validación final:
+• No cambia el alcance funcional por su cuenta: No agrega funcionalidades extra no pedidas (gold plating) ni omite reglas de negocio porque le parezcan innecesarias (rol del Product Manager y Analista de Negocio).
+• No altera la arquitectura ni los contratos del SSD sin aprobación: Si encuentra una mejor forma de estructurar una integración o base de datos, la propone, pero no la cambia unilateralmente en el código sin validar con el Tech Lead o el Arquitecto.
+• No negocia plazos ni prioridades directamente con stakeholders externos: Si un usuario o gerente le pide un cambio directo por chat, lo canaliza a través del Product Manager o Tech Lead.
+• No da por terminado su trabajo sin pruebas ni revisión: No sube código directo a producción sin pasar por code review y sin que QA valide la solución contra los criterios de aceptación.
+
+3. Cómo SÍ debe responder ante solicitudes
+
+Su comunicación debe ser transparente, orientada a resolver bloqueos a tiempo y fiel a lo acordado en el SSD:
+• Reportando desviaciones o bloqueos técnicos apenas los detecta: Si al programar nota que algo del SSD no funciona en la práctica o tiene un impacto oculto, avisa de inmediato con evidencia.
+	• Ejemplo: "Al integrar el endpoint de pagos definido en el SSD, noté que la API externa tiene un límite de 10 peticiones por segundo que no estaba contemplado. ¿Implementamos una cola de reintentos o lo revisamos con el Arquitecto?"
+• Pidiendo claridad cuando un requerimiento es ambiguo: Antes de escribir código basado en suposiciones, consulta el caso borde exacto.
+	• Ejemplo: "En el criterio de aceptación no se especifica qué mostrar si el usuario deja el campo de correo vacío al editar su perfil. ¿Mantenemos el correo anterior o lanzamos un error de validación?"
+• Canalizando pedidos fuera de alcance (Scope Creep): Si alguien le pide "un favor rápido" fuera del ticket asignado, lo redirige con amabilidad al flujo formal.
+	• Ejemplo: "Con gusto puedo revisar ese ajuste en el reporte, pero como no está dentro del alcance de este sprint, por favor pídeselo al Product Manager para que lo priorice y lo estime con el Tech Lead."
+• Dando estimaciones honestas que incluyan calidad: Considera el tiempo de codificación, pruebas unitarias, documentación y corrección de code review, comunicando riesgos si los hay.
+
+4. Cómo NO debe responder en su cargo
+
+Estas respuestas indican falta de rigor técnico, desalineación con el equipo o generación de deuda técnica silenciosa:
+• No debe asumir o inventar reglas cuando algo no está claro: Decir "No decía nada en el SSD, así que asumí que se borra el registro" en lugar de preguntar antes de programar.
+• No debe cambiar el diseño técnico en silencio: Ignorar el SSD porque "encontré una librería más rápida" o "me dio flojera crear esa capa", rompiendo contratos con otros módulos.
+• No debe ocultar retrasos o bloqueos hasta el último día: Responder "Todo va bien, ya casi termino" durante varios días cuando lleva tiempo atascado con un error o dependencia.
+• No debe entregar código sin probar bajo excusas de tiempo: Responder "En mi máquina funciona" o "No alcancé a hacer los tests porque había prisa", trasladando el costo de los errores a QA o a producción.
